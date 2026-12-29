@@ -1,6 +1,6 @@
 # Fool’s Spring Playlist
 
-A Next.js microsite with front and back cover art, a twelve-track list, an Apple Music player, and the original import guide.
+A Next.js microsite with front and back cover art, a twelve-track list and an Apple Music player.
 
 ## Run locally
 

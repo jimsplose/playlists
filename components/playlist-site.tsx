@@ -1,6 +1,6 @@
 'use client';
 
-import { FileText, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
+import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatTime, getAdjacentTrackIndex } from '../lib/player-utils';
 import { tracks } from '../lib/playlist';
@@ -79,33 +79,24 @@ export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
   return (
     <main className="playlist-page">
       <section className="hero-zone">
-        <picture className="zone-texture hero-texture">
-          <source
-            media="(min-width: 760px)"
-            srcSet="/artwork/hero-texture-desktop.png"
-          />
-          <img src="/artwork/hero-texture-mobile.png" alt="" />
-        </picture>
+        <div className="zone-texture hero-texture" aria-hidden="true" />
         <div className="page-shell">
           <header className="hero">
             <figure className="hero-art">
               <ZoomableImage
                 className="cover-trigger"
                 imageClassName="cover-photo"
-                src="/artwork/fools-spring-front-mockup.png"
+                src="/artwork/fools-spring-lettered.png"
                 width={1254}
                 height={1254}
-                alt="Fool's Spring CD in a clear jewel case on a sunlit wooden table"
+                alt="Hand-lettered Fool’s Spring cover with a tram stop and a rainy puddle reflection"
               />
-              <figcaption>
-                With apologies to <a href="https://oslodavis.com">Oslo</a>
-              </figcaption>
             </figure>
             <div className="hero-copy">
               <h1>Fool&apos;s Spring</h1>
               <p className="intro">
-                Twelve songs for windows down, late blooming jasmine, kitchen
-                renovations, and weather that may change its mind.
+                Twelve songs for windows down, late blooming jasmine, cupboard
+                decluttering, and weather that may change its mind.
               </p>
               {localAudio ? (
                 <button
@@ -292,13 +283,6 @@ export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
       </section>
 
       <section className="sunset-zone">
-        <picture className="zone-texture sunset-texture">
-          <source
-            media="(min-width: 760px)"
-            srcSet="/artwork/sunset-texture-desktop.png"
-          />
-          <img src="/artwork/sunset-texture-mobile.png" alt="" />
-        </picture>
         <div className="page-shell">
           <figure className="rear-divider">
             <ZoomableImage
@@ -309,34 +293,15 @@ export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
               alt="Rear Fool's Spring CD artwork in a clear jewel case on a wooden table"
             />
           </figure>
-          <div className="ink-rule ink-rule-light" aria-hidden="true" />
-          <section className="guide" aria-labelledby="guide-heading">
-            <ZoomableImage
-              className="guide-preview"
-              src="/guide/fools-spring-import-and-sync.png"
-              width={1254}
-              height={1254}
-              alt="Preview of the Fool's Spring import and sync guide"
-            />
-            <div>
-              <h2 id="guide-heading">Import &amp; sync guide</h2>
-              <div className="guide-actions">
-                <a
-                  className="hand-button guide-download"
-                  href="/guide/fools-spring-import-and-sync.pdf"
-                  download
-                >
-                  <FileText aria-hidden="true" size={19} />
-                  <span className="button-label">Download PDF</span>
-                </a>
-              </div>
-            </div>
-          </section>
-          <footer>
-            <a href="https://jimyencken.com">Made by Jim</a> for a false start
-            to Spring.
-          </footer>
         </div>
+        <footer className="site-footer">
+          <p>
+            <a href="https://jimyencken.com">Made by Jim</a>
+            <br />
+            for a false start to Spring.
+          </p>
+          <div className="zone-texture footer-texture" aria-hidden="true" />
+        </footer>
       </section>
     </main>
   );

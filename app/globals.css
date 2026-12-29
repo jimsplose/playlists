@@ -212,21 +212,16 @@ h2 {
   position: relative;
 }
 .zone-texture {
-  z-index: -2;
-  pointer-events: none;
-  display: block;
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
-.zone-texture img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.hero-texture img {
-  object-position: center top;
+.hero-texture {
+  background-image: url(/artwork/fools-spring-blue-wash.png);
+  background-position: center top;
   opacity: 0.64;
 }
 .hero-zone:before {
@@ -250,8 +245,9 @@ h2 {
 }
 .cover-photo {
   aspect-ratio: 1;
-  object-fit: cover;
-  width: 50%;
+  object-fit: contain;
+  width: min(100%, 360px);
+  height: auto;
   margin-inline: auto;
   display: block;
   transform: rotate(-0.35deg);
@@ -323,10 +319,6 @@ h2 {
   width: 100%;
   height: 13px;
   margin-top: clamp(52px, 8vw, 88px);
-}
-.ink-rule-light {
-  opacity: 0.78;
-  margin-block: 58px;
 }
 .sticky-player-wrap {
   z-index: 20;
@@ -560,7 +552,6 @@ h2 {
     #e48a4d 72%,
     #d86d32 100%
   );
-  padding: 0 0 64px;
   position: relative;
 }
 .sunset-zone:before {
@@ -574,18 +565,9 @@ h2 {
   position: absolute;
   inset: 0;
 }
-.sunset-texture {
-  bottom: calc(64px + 1.5em);
-  -webkit-mask-image: linear-gradient(#000 0 calc(100% - 70px), #0000 100%);
-  mask-image: linear-gradient(#000 0 calc(100% - 70px), #0000 100%);
-}
-.sunset-texture img {
-  object-position: center bottom;
-  opacity: 0.58;
-}
 .rear-divider {
   width: min(100%, 980px);
-  margin: 0 auto clamp(60px, 9vw, 100px);
+  margin: 0 auto;
   padding-top: 4px;
   transform: rotate(0.25deg);
 }
@@ -614,36 +596,32 @@ h2 {
   font-size: calc(0.9rem + 2pt);
   font-weight: 400;
 }
-.guide {
-  align-items: center;
-  gap: 28px;
+.site-footer {
   display: grid;
-}
-.guide-preview {
-  border: 2px solid var(--ink);
-  background: #fff;
-  transform: rotate(-0.25deg);
-}
-.guide-preview img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.guide-actions {
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 24px;
-  display: flex;
-}
-.guide-download {
-  color: var(--ink);
-  background: #fff;
-}
-footer {
-  text-align: center;
-  margin-top: calc(clamp(70px, 11vw, 120px) + 70px);
+  grid-template-columns: minmax(0, 1.5fr) minmax(96px, 1fr);
+  align-items: center;
+  column-gap: clamp(12px, 4vw, 48px);
+  width: min(100% - 48px, 800px);
+  margin-inline: auto;
+  padding: clamp(12px, 4vw, 48px) 0 clamp(24px, 5vw, 60px);
   font-family: Kalam, cursive;
-  font-size: 1.18rem;
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  line-height: 1.32;
+}
+.site-footer p {
+  margin: 0;
+  text-wrap: balance;
+}
+.footer-texture {
+  position: static;
+  z-index: auto;
+  justify-self: end;
+  width: clamp(96px, 21vw, 195px);
+  height: clamp(154px, 22vw, 248px);
+  background-image: url(/artwork/fools-spring-footer-ink.png);
+  background-position: right 52%;
+  background-size: auto 138%;
+  opacity: 0.88;
 }
 footer a {
   text-underline-offset: 4px;
@@ -652,6 +630,29 @@ footer a {
 footer a:hover {
   color: var(--orange-dark);
 }
+@media (width < 760px) {
+  .hero-zone {
+    padding-top: 0;
+  }
+  .hero-zone > .page-shell {
+    width: 100%;
+  }
+  .hero {
+    gap: 0;
+  }
+  .hero-copy {
+    padding: 30px 16px 0;
+  }
+  .cover-photo {
+    width: 100%;
+    transform: none;
+  }
+  .hero-texture {
+    top: 100vw;
+    opacity: 0.46;
+  }
+}
+
 @media (min-width: 760px) {
   .sunset-zone:after {
     z-index: -1;
@@ -666,18 +667,6 @@ footer a:hover {
     height: 220px;
     position: absolute;
     inset: 0 0 auto;
-  }
-  .sunset-texture {
-    -webkit-mask-image: linear-gradient(
-      #0000 0,
-      #000 220px calc(100% - 70px),
-      #0000 100%
-    );
-    mask-image: linear-gradient(
-      #0000 0,
-      #000 220px calc(100% - 70px),
-      #0000 100%
-    );
   }
   .hero-zone {
     padding-top: 52px;
@@ -724,13 +713,8 @@ footer a:hover {
   .download-action {
     justify-items: center;
   }
-  .downloads h2,
-  .guide h2 {
+  .downloads h2 {
     font-size: clamp(1.376rem, 4.8vw, 2.048rem);
-  }
-  .guide {
-    grid-template-columns: minmax(310px, 0.9fr) minmax(300px, 1fr);
-    gap: clamp(48px, 8vw, 92px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

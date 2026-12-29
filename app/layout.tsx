@@ -4,7 +4,7 @@ import './globals.css';
 
 const title = 'Fool’s Spring — 12 songs for Melbourne’s indecisive weather';
 const description =
-  'Twelve songs for windows down, late blooming jasmine, kitchen renovations, and weather that may change its mind.';
+  'Twelve songs for windows down, late blooming jasmine, cupboard decluttering, and weather that may change its mind.';
 const socialImage = '/social/fools-spring-social.png';
 
 export const metadata: Metadata = {
