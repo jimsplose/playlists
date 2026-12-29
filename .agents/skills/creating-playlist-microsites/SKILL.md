@@ -55,6 +55,14 @@ For the recurring ink-and-watercolor direction and layout used in *Fool’s Spri
 - Verify the custom cover through public Spotify metadata when possible. If the curator saved it in Spotify and the public view still shows a collage, report those two observations and mark the artwork as pending verification. An explicitly approved release can use the verified Spotify playlist while its cover is pending verification. If the curator makes public artwork or exact recording matches a launch requirement, resolve that requirement before release.
 - Until a Spotify URL is available, the draft can use Apple Music. For an explicitly approved Apple Music release, publish that version. If the curator requires both players at launch, keep the draft ready for their review.
 
-## 5. Publish the reviewed version
+## 5. Generate and check sharing assets
+
+- Do this for every new mix. Revisit it whenever editing a published mix, including artwork, title, description, or branding changes. Use the currently approved artwork and copy as the source. Keep an accurate asset when an edit leaves its subject unchanged.
+- Generate a 1200 × 630 Open Graph card with the approved illustration, exact mix title, and a crop that reads at thumbnail size. Keep the cover artwork itself separate. Write concise alt text that describes the actual card.
+- Make a favicon from one recognizable motif in the approved art. Check the icon at 16 and 32 pixels and provide a 180 × 180 Apple touch version where the site supports it. Use distinct asset URLs when replacing artwork to help clients refresh cached previews.
+- Write a one- or two-sentence description specific to this mix. Set it in the page description and in the Open Graph and social card metadata. Update the title, image, image dimensions, alt text, and icons on the actual mix route, using its public canonical URL.
+- On a preview, fetch the rendered HTML and check that the canonical matches the intended public mix URL and the social images and icons resolve through that route. Open the card and inspect both favicon sizes. Repeat the HTTP checks after publication and allow for messaging clients to cache previous cards.
+
+## 6. Publish the reviewed version
 
 A choice of cover, crop, or footer authorizes that draft edit. A request to publish authorizes updating the named public site. Before release, verify the intended domain, project, and source revision. Compare the candidate revision with the live version and include only the approved changes for this release. Run the project’s checks and verify the staged or local page with the approved assets and copy. After release, follow the public URL and confirm it serves that revision. For a two-player release, check both official embed URLs, their direct playlist links, and the approved cover on the public page. Return the live link and the relevant preview views, including any feature still pending.

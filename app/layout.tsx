@@ -5,8 +5,12 @@ import './globals.css';
 
 const title = 'Fool’s Spring — 12 songs for Melbourne’s indecisive weather';
 const description =
-  'Twelve songs for windows down, late blooming jasmine, cupboard decluttering, and weather that may change its mind.';
-const socialImage = foolsSpringAsset('social/fools-spring-social.png');
+  'A twelve-song mix for Melbourne’s false spring, when a T-shirt feels like a good idea and the puddles know better. Listen on Apple Music or Spotify.';
+const socialImage = foolsSpringAsset('social/fools-spring-ink-og.png');
+const socialImageAlt =
+  'Fool’s Spring in hand lettering beside an ink-and-watercolour Melbourne tram stop, with a green-shirted figure and rain in the puddle.';
+const favicon = foolsSpringAsset('social/fools-spring-ink-32.png');
+const appleIcon = foolsSpringAsset('social/fools-spring-ink-180.png');
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://jimyencken.com'),
@@ -31,7 +35,8 @@ export const metadata: Metadata = {
         url: socialImage,
         width: 1200,
         height: 630,
-        alt: "Fool's Spring CD against a blue and orange watercolour background",
+        alt: socialImageAlt,
+        type: 'image/png',
       },
     ],
   },
@@ -39,11 +44,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: [socialImage],
+    images: [{ url: socialImage, alt: socialImageAlt }],
   },
   icons: {
-    icon: foolsSpringAsset('favicon-32x32.png'),
-    apple: foolsSpringAsset('apple-touch-icon.png'),
+    icon: { url: favicon, type: 'image/png', sizes: '32x32' },
+    apple: { url: appleIcon, type: 'image/png', sizes: '180x180' },
   },
 };
 
