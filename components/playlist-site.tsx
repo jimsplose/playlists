@@ -6,8 +6,9 @@ import { formatTime, getAdjacentTrackIndex } from '../lib/player-utils';
 import { tracks } from '../lib/playlist';
 import { ZoomableImage } from './zoomable-image';
 
-const playlistUrl =
+const appleMusicPlaylistUrl =
   'https://music.apple.com/au/playlist/fools-spring/pl.u-EdAVvgYtXpv6a';
+const spotifyPlaylistId = '0INKStY6z47uXtuzABi3QU';
 
 export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
   const audio = useRef<HTMLAudioElement>(null);
@@ -113,7 +114,7 @@ export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
                   href="#streaming-heading"
                 >
                   <Play aria-hidden="true" size={19} fill="currentColor" />
-                  <span className="button-label">Listen on Apple Music</span>
+                  <span className="button-label">Listen to the mix</span>
                 </a>
               )}
             </div>
@@ -258,26 +259,56 @@ export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
             aria-labelledby="streaming-heading"
           >
             <div className="ink-rule" aria-hidden="true" />
-            <h2 id="streaming-heading">Listen on Apple Music</h2>
-            <div className="apple-music-embed">
-              <iframe
-                title="Fool's Spring on Apple Music"
-                src={playlistUrl.replace(
-                  'https://music.',
-                  'https://embed.music.',
-                )}
-                allow="autoplay *; encrypted-media *;"
-                loading="lazy"
-              />
+            <h2 id="streaming-heading">Listen to the mix</h2>
+            <div className="streaming-players">
+              <section
+                className="streaming-player"
+                aria-labelledby="apple-music-heading"
+              >
+                <h3 id="apple-music-heading">Apple Music</h3>
+                <div className="streaming-embed">
+                  <iframe
+                    title="Fool's Spring on Apple Music"
+                    src={appleMusicPlaylistUrl.replace(
+                      'https://music.',
+                      'https://embed.music.',
+                    )}
+                    allow="autoplay *; encrypted-media *;"
+                    loading="lazy"
+                  />
+                </div>
+                <a
+                  className="streaming-link"
+                  href={appleMusicPlaylistUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open the playlist in Apple Music
+                </a>
+              </section>
+              <section
+                className="streaming-player"
+                aria-labelledby="spotify-heading"
+              >
+                <h3 id="spotify-heading">Spotify</h3>
+                <div className="streaming-embed spotify-embed">
+                  <iframe
+                    title="Fool's Spring on Spotify"
+                    src={`https://open.spotify.com/embed/playlist/${spotifyPlaylistId}`}
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                  />
+                </div>
+                <a
+                  className="streaming-link"
+                  href={`https://open.spotify.com/playlist/${spotifyPlaylistId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open the playlist in Spotify
+                </a>
+              </section>
             </div>
-            <a
-              className="streaming-link"
-              href={playlistUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open the playlist in Apple Music
-            </a>
           </section>
         </div>
       </section>

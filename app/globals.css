@@ -518,26 +518,45 @@ h2 {
 .streaming-section h2 {
   text-align: center;
 }
-.apple-music-embed {
+.streaming-players {
+  display: grid;
+  gap: 36px;
+  width: min(100%, 660px);
+  margin-top: 26px;
+}
+.streaming-player {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  text-align: center;
+}
+.streaming-player h3 {
+  margin: 0;
+  font-family: Kalam, cursive;
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+}
+.streaming-embed {
   border: 2px solid var(--ink);
   width: 100%;
-  max-width: 660px;
   box-shadow: 3px 3px 0 var(--ink);
   background: #f7f7f7;
   border-radius: 10px 8px 11px 7px;
-  margin-top: 24px;
   overflow: hidden;
 }
-.apple-music-embed iframe {
+.streaming-embed iframe {
   border: 0;
   width: 100%;
   height: 450px;
   display: block;
 }
+.spotify-embed iframe {
+  height: 352px;
+}
 .streaming-link {
   color: var(--orange-dark);
   text-underline-offset: 4px;
-  margin-top: 17px;
   font-size: 1rem;
 }
 .streaming-link:hover {
@@ -715,6 +734,15 @@ footer a:hover {
   }
   .downloads h2 {
     font-size: clamp(1.376rem, 4.8vw, 2.048rem);
+  }
+}
+@media (min-width: 880px) {
+  .streaming-players {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .spotify-embed iframe {
+    height: 450px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
