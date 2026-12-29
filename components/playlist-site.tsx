@@ -2,6 +2,7 @@
 
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { foolsSpringAsset } from '../lib/mix-paths';
 import { formatTime, getAdjacentTrackIndex } from '../lib/player-utils';
 import { tracks } from '../lib/playlist';
 import { ZoomableImage } from './zoomable-image';
@@ -87,7 +88,7 @@ export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
               <ZoomableImage
                 className="cover-trigger"
                 imageClassName="cover-photo"
-                src="/artwork/fools-spring-lettered.png"
+                src={foolsSpringAsset('artwork/fools-spring-lettered.png')}
                 width={1254}
                 height={1254}
                 alt="Hand-lettered Fool’s Spring cover with a tram stop and a rainy puddle reflection"
@@ -318,7 +319,7 @@ export function PlaylistSite({ localAudio = false }: { localAudio?: boolean }) {
           <figure className="rear-divider">
             <ZoomableImage
               className="rear-image-trigger"
-              src="/artwork/fools-spring-rear-mockup.png"
+              src={foolsSpringAsset('artwork/fools-spring-rear-mockup.png')}
               width={1536}
               height={1024}
               alt="Rear Fool's Spring CD artwork in a clear jewel case on a wooden table"

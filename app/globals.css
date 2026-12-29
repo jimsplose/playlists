@@ -1,18 +1,18 @@
 @font-face {
   font-family: 'Source Sans 3';
-  src: url(/fonts/source-sans-3-regular.ttf) format('truetype');
+  src: url(../public/fonts/source-sans-3-regular.ttf) format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Kalam;
-  src: url(/fonts/kalam-400.woff2) format('woff2');
+  src: url(../public/fonts/kalam-400.woff2) format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Kalam;
-  src: url(/fonts/kalam-700.woff2) format('woff2');
+  src: url(../public/fonts/kalam-700.woff2) format('woff2');
   font-weight: 700;
   font-display: swap;
 }
@@ -220,7 +220,7 @@ h2 {
   background-size: contain;
 }
 .hero-texture {
-  background-image: url(/artwork/fools-spring-blue-wash.png);
+  background-image: url(../public/artwork/fools-spring-blue-wash.png);
   background-position: center top;
   opacity: 0.64;
 }
@@ -637,7 +637,7 @@ h2 {
   justify-self: end;
   width: clamp(96px, 21vw, 195px);
   height: clamp(154px, 22vw, 248px);
-  background-image: url(/artwork/fools-spring-footer-ink.png);
+  background-image: url(../public/artwork/fools-spring-footer-ink.png);
   background-position: right 52%;
   background-size: auto 138%;
   opacity: 0.88;
