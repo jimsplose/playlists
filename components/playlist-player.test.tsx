@@ -7,7 +7,7 @@ import { PlaylistSite } from './playlist-site';
 
 describe('playlist player timing', () => {
   it('recovers duration when media timing arrives after the initial metadata event', () => {
-    const { container } = render(<PlaylistSite />);
+    const { container } = render(<PlaylistSite localAudio />);
     const audio = container.querySelector('audio');
 
     expect(audio).not.toBeNull();

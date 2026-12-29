@@ -1,70 +1,22 @@
-# Fool’s Spring Playlist source recovery
+# Fool’s Spring Playlist
 
-This is a partial snapshot of the production Vercel deployment `dpl_jdnXFZ6grcjXSePAYdfWSwmLWhkh`. Recovered files were checked against the deployment's listed file hashes.
+A Next.js microsite with front and back cover art, a twelve-track list, an Apple Music player, and the original import guide.
 
-[Live site](https://temporary-express-oasis-noroopt.vercel.app/) · [Vercel project](https://vercel.com/jimsplose/temporary-express-oasis-noroopt)
+## Run locally
 
-The snapshot contains the artwork, fonts, guides, track metadata, and the source files that Vercel returned in full. It is currently missing the main playlist component, layout, styles, UI components, and dependency lockfile, so it cannot build or replace the production site. The bundled recordings and playlist ZIP were excluded from the recovery. The original player and download references are still present in the recovered source.
+Use Node.js 22.13 or later and pnpm.
 
-## Source files to restore
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-Vercel’s deployment file response was truncated for these files. Restore them from the original project folder or source export.
+Run `pnpm test` for the test suite or `pnpm build` for the production build.
 
-- `app/globals.css`
-- `app/layout.test.ts`
-- `app/layout.tsx`
-- `components/playlist-site.test.tsx`
-- `components/playlist-site.tsx`
-- `components/ui/accordion.tsx`
-- `components/ui/alert-dialog.tsx`
-- `components/ui/alert.tsx`
-- `components/ui/attachment.tsx`
-- `components/ui/avatar.tsx`
-- `components/ui/badge.tsx`
-- `components/ui/breadcrumb.tsx`
-- `components/ui/bubble.tsx`
-- `components/ui/button-group.tsx`
-- `components/ui/button.tsx`
-- `components/ui/calendar.tsx`
-- `components/ui/card.tsx`
-- `components/ui/carousel.tsx`
-- `components/ui/chart.tsx`
-- `components/ui/checkbox.tsx`
-- `components/ui/combobox.tsx`
-- `components/ui/command.tsx`
-- `components/ui/context-menu.tsx`
-- `components/ui/dialog.tsx`
-- `components/ui/drawer.tsx`
-- `components/ui/dropdown-menu.tsx`
-- `components/ui/empty.tsx`
-- `components/ui/field.tsx`
-- `components/ui/hover-card.tsx`
-- `components/ui/input-group.tsx`
-- `components/ui/input-otp.tsx`
-- `components/ui/item.tsx`
-- `components/ui/marker.tsx`
-- `components/ui/menubar.tsx`
-- `components/ui/message-scroller.tsx`
-- `components/ui/message.tsx`
-- `components/ui/native-select.tsx`
-- `components/ui/navigation-menu.tsx`
-- `components/ui/pagination.tsx`
-- `components/ui/popover.tsx`
-- `components/ui/progress.tsx`
-- `components/ui/radio-group.tsx`
-- `components/ui/resizable.tsx`
-- `components/ui/scroll-area.tsx`
-- `components/ui/select.tsx`
-- `components/ui/sheet.tsx`
-- `components/ui/sidebar.tsx`
-- `components/ui/slider.tsx`
-- `components/ui/switch.tsx`
-- `components/ui/table.tsx`
-- `components/ui/tabs.tsx`
-- `components/ui/toast.tsx`
-- `components/ui/toggle-group.tsx`
-- `components/ui/toggle.tsx`
-- `components/ui/tooltip.tsx`
-- `components/zoomable-image.test.tsx`
-- `components/zoomable-image.tsx`
-- `pnpm-lock.yaml`
+The default page uses the Apple Music embed. To test the original-style local player with audio you can use, provide files matching the paths in `lib/playlist.ts` and run the app with `LOCAL_PLAYLIST_AUDIO=1`. Git ignores the local audio directory. The playlist ZIP is excluded.
+
+## Recovery
+
+The artwork, fonts, guide, track metadata, and recoverable source were verified against Vercel production deployment `dpl_jdnXFZ6grcjXSePAYdfWSwmLWhkh`. The deployment file connector truncated the larger source files. The layout, playlist component, and image viewer were reconstructed from the deployed page and its JavaScript. The stylesheet was restored from the deployed CSS and adapted for the default tracklist. The pnpm lockfile was regenerated from the recovered manifest.
+
+The earlier recovery commit records the [original inventory of missing files](https://github.com/jimsplose/playlists/blob/5a5c20e4c007144a2bc56b8f9c739862c7cfe78d/README.md). Unused UI templates and tests missing from that snapshot were outside the runtime build path.
