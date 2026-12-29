@@ -24,7 +24,7 @@ When the curator asks to work one step at a time, finish one concrete step and a
 
 - Use the Apple Music share URL the curator supplies or the exact link already embedded on their site. Inspect playlist metadata through an authorized source and preserve the order. If the provider is unavailable, use checked-in or curator-supplied metadata for that same playlist and name the fallback. If there is no usable URL or matching metadata, ask for the playlist share link first.
 - Record the title, track count, ordered title and artist pairs, Apple Music URL, optional Spotify URL, copy, reference artwork, and intended preview or production target. Resolve the site and references from the project before asking for information.
-- For a new cover without a brief, ask what moment the mix belongs to. An anecdote, place, season, or feeling is enough. If the curator asks for ideas, suggest two or three concrete scenes with different visual stories and recommend one.
+- For a new cover without a brief, ask what moment the mix belongs to. An anecdote, place, season, or feeling is enough. If the curator asks for ideas, suggest five concrete scenes with different visual stories for a studio round, or use the number the curator requests.
 
 ## 2. Cover art
 
@@ -38,6 +38,14 @@ Example edit brief
 > Use the curator’s earlier cover for pen pressure and wash. Preserve the selected street composition. In the puddle, match the reflected bag and darken the rain. Review the reflection at phone width.
 
 For the recurring ink-and-watercolor direction and layout used in *Fool’s Spring*, read [the visual reference](references/fools-spring.md).
+
+### Review five options in the studio
+
+- Use the playlist project’s `/review` draft for an interactive artwork decision. Choose **Start a mix** and paste its Apple Music share link. Add an exact title, context and style reference when available. Copy the first-round brief into the creative chat before adding images. Keep Fool’s Spring’s example project available as a starting reference.
+- Run five-option rounds as needed for concept, composition, linework and colour, details, lettering, and polish. Use ImageGen for the artwork. Add the five results in A–E order and label what each one tests. For uploads, use individual slots or add all five together. Keep the source images available separately.
+- Ask the curator to pick a direction or mix several. The first pick is the base in mix mode. Record what to borrow from the other picks, what stays across all five, and the next round’s focus. Copy the generated brief into the creative chat with the relevant images attached. Review the new batch together before repeating.
+- Open the next round in the same mix to preserve its source decision and the brief that led to it. In batch uploads, label filenames A–E so file picker order cannot change the mapping. Wait for the browser’s save confirmation. From Projects, export a mix backup to transfer its reviews and images to another device. Import restores a separate copy.
+- In **Cover and site draft**, approve one rendered image. Generate another round when the chosen direction is still a mix of ingredients. Download the review copy for reference and attach the original for production. Use **Preview layout** to check the layout, playlist links and track order. **Site draft brief** carries those details back into the creative chat to request an actual hosted draft. Keep a separately supplied Spotify link pending until the recordings and order are checked.
 
 ## 3. Assemble the draft
 
@@ -65,4 +73,4 @@ For the recurring ink-and-watercolor direction and layout used in *Fool’s Spri
 
 ## 6. Publish the reviewed version
 
-A choice of cover, crop, or footer authorizes that draft edit. A request to publish authorizes updating the named public site. Before release, verify the intended domain, project, and source revision. Compare the candidate revision with the live version and include only the approved changes for this release. Run the project’s checks and verify the staged or local page with the approved assets and copy. After release, follow the public URL and confirm it serves that revision. For a two-player release, check both official embed URLs, their direct playlist links, and the approved cover on the public page. Return the live link and the relevant preview views, including any feature still pending.
+A choice of cover, crop, or footer authorizes that draft edit. The studio’s **Approve this layout** records the layout decision. Use **Layout decisions** to carry that decision and the suggested route back to the creative chat and verify the actual hosted preview there. A request to publish authorizes updating the named public site. Before release, verify the intended domain, project, and source revision. Compare the candidate revision with the live version and include only the approved changes for this release. Run the project’s checks and verify the staged or local page with the approved assets and copy. After release, follow the public URL and confirm it serves that revision. For a two-player release, check both official embed URLs, their direct playlist links, and the approved cover on the public page. Return the live link and the relevant preview views, including any feature still pending.
